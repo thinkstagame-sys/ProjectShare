@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each shared project lives under /shared/{projectId}.
+    // The projectId is a random UUID carried only by the QR code: whoever has it can join.
+    match /shared/{projectId} {
+      allow get: if true;
+      allow create, update, delete: if true;
+      allow list: if false;           // nobody can list all projects
+
+      match /{sub}/{doc} {            // phases, tasks, risks
+        allow read, write: if true;
+      }
+    }
+  }
+}
