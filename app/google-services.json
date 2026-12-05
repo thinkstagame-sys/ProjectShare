@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:1032669089896:android:113359b2a081ffb1122bdd",
         "android_client_info": {
-          "package_name": "console.firebase.google.com"
+          "package_name": "com.projecthub"
         }
       },
       "oauth_client": [],
